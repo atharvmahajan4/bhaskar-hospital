@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhaskar Hospital - Bareilly</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; color: #1a1a2e; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 45px; height: 45px; background: #1565c0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: bold; }
+  .logo-text h2 { color: #1565c0; font-size: 20px; }
+  .logo-text p { color: #666; font-size: 12px; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { color: #333; font-size: 14px; font-weight: 500; transition: color .2s; }
+  nav ul a:hover { color: #1565c0; }
+  .nav-btn { background: #1565c0; color: #fff !important; padding: 8px 18px; border-radius: 20px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1565c0 0%, #1976d2 50%, #42a5f5 100%);
+    color: #fff;
+    padding: 80px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88vh;
+  }
+  .hero-text { max-width: 550px; }
+  .hero-text h1 { font-size: 48px; line-height: 1.2; margin-bottom: 18px; }
+  .hero-text h1 span { color: #bbdefb; }
+  .hero-text p { font-size: 17px; opacity: .9; margin-bottom: 32px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: #1565c0; padding: 13px 28px; border-radius: 30px; font-weight: 600; font-size: 15px; transition: transform .2s; }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline { border: 2px solid #fff; color: #fff; padding: 13px 28px; border-radius: 30px; font-weight: 600; font-size: 15px; transition: all .2s; }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); }
+  .hero-stats { display: flex; gap: 30px; margin-top: 48px; }
+  .stat { text-align: center; }
+  .stat h3 { font-size: 32px; font-weight: 700; }
+  .stat p { font-size: 13px; opacity: .8; }
+  .hero-img { font-size: 200px; opacity: .15; }
+
+  /* NOTICE BANNER */
+  .notice { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 12px 40px; font-size: 14px; color: #1565c0; }
+
+  /* SECTIONS */
+  section { padding: 70px 40px; }
+  .section-title { text-align: center; margin-bottom: 50px; }
+  .section-title h2 { font-size: 34px; color: #1565c0; margin-bottom: 10px; }
+  .section-title p { color: #666; font-size: 16px; }
+  .section-title .line { width: 60px; height: 4px; background: #1565c0; margin: 12px auto 0; border-radius: 2px; }
+
+  /* SERVICES */
+  .services { background: #f8fbff; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .service-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(21,101,192,0.08);
+    transition: transform .2s, box-shadow .2s;
+    border-top: 4px solid #1565c0;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(21,101,192,0.18); }
+  .service-icon { font-size: 42px; margin-bottom: 14px; }
+  .service-card h3 { font-size: 16px; color: #1565c0; margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: #777; line-height: 1.6; }
+
+  /* DOCTORS */
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .doctor-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform .2s;
+  }
+  .doctor-card:hover { transform: translateY(-5px); }
+  .doctor-photo {
+    background: linear-gradient(135deg, #bbdefb, #1565c0);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+  }
+  .doctor-info { padding: 20px; }
+  .doctor-info h3 { font-size: 16px; color: #1a1a2e; margin-bottom: 4px; }
+  .doctor-info .spec { color: #1565c0; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .doctor-info .exp { color: #888; font-size: 13px; }
+  .avail { display: inline-block; margin-top: 10px; padding: 4px 12px; background: #e3f2fd; color: #1565c0; border-radius: 20px; font-size: 12px; }
+
+  /* APPOINTMENT */
+  .appointment { background: linear-gradient(135deg, #1565c0, #42a5f5); color: #fff; }
+  .appt-container { max-width: 700px; margin: 0 auto; }
+  .appt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+  .appt-form input, .appt-form select { padding: 13px 16px; border: 2px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.15); border-radius: 10px; color: #fff; font-size: 14px; outline: none; }
+  .appt-form input::placeholder { color: rgba(255,255,255,0.7); }
+  .appt-form select option { color: #333; }
+  .appt-full { grid-column: 1/-1; }
+  .appt-btn { grid-column: 1/-1; background: #fff; color: #1565c0; border: none; padding: 15px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform .2s; }
+  .appt-btn:hover { transform: scale(1.02); }
+
+  /* WHY US */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .why-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #f8fbff; border-radius: 12px; }
+  .why-icon { font-size: 36px; flex-shrink: 0; }
+  .why-card h3 { font-size: 16px; color: #1565c0; margin-bottom: 6px; }
+  .why-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { background: #f8fbff; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  .contact-info h3 { font-size: 24px; color: #1565c0; margin-bottom: 20px; }
+  .contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+  .c-icon { font-size: 22px; width: 44px; height: 44px; background: #e3f2fd; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-item h4 { color: #333; font-size: 14px; margin-bottom: 4px; }
+  .contact-item p { color: #666; font-size: 13px; line-height: 1.6; }
+  .map-placeholder { background: linear-gradient(135deg, #bbdefb, #e3f2fd); border-radius: 16px; height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: #1565c0; font-size: 15px; }
+
+  /* FOOTER */
+  footer { background: #0d47a1; color: #fff; padding: 50px 40px 20px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+  footer h3 { color: #bbdefb; font-size: 16px; margin-bottom: 16px; }
+  footer p, footer li { font-size: 13px; opacity: .8; line-height: 2; }
+  footer ul { list-style: none; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; text-align: center; font-size: 13px; opacity: .7; }
+  .emergency-strip { background: #d32f2f; color: #fff; text-align: center; padding: 10px; font-size: 14px; font-weight: 600; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+
+<!-- Emergency Strip -->
+<div class="emergency-strip">🚨 24/7 Emergency Helpline: +91-98765-43210 | Ambulance: 108</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">B</div>
+    <div class="logo-text">
+      <h2>Bhaskar Hospital</h2>
+      <p>Excellence in Healthcare · Bareilly</p>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#appointment">Appointment</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#appointment" class="nav-btn">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Your Health, <span>Our Priority</span> 💙</h1>
+    <p>Bhaskar Hospital provides world-class medical care to the people of Bareilly and surrounding regions. Trusted by thousands of families for over a decade.</p>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn-white">Book Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>10,000+</h3><p>Patients Served</p></div>
+      <div class="stat"><h3>25+</h3><p>Specialist Doctors</p></div>
+      <div class="stat"><h3>15+</h3><p>Years of Trust</p></div>
+      <div class="stat"><h3>24/7</h3><p>Emergency Care</p></div>
+    </div>
+  </div>
+  <div class="hero-img">🏥</div>
+</section>
+
+<!-- NOTICE -->
+<div class="notice">📢 <strong>Notice:</strong> OPD timings — Mon to Sat: 9:00 AM – 2:00 PM & 5:00 PM – 8:00 PM. Sunday: Emergency only.</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Our Departments</h2>
+    <p>Comprehensive care across all major specialties</p>
+    <div class="line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">❤️</div><h3>Cardiology</h3><p>Heart care, ECG, Echo, and cardiac surgeries.</p></div>
+    <div class="service-card"><div class="service-icon">🦴</div><h3>Orthopedics</h3><p>Bone, joint, and spine treatments & surgeries.</p></div>
+    <div class="service-card"><div class="service-icon">🧠</div><h3>Neurology</h3><p>Brain and nervous system disorders treatment.</p></div>
+    <div class="service-card"><div class="service-icon">👶</div><h3>Pediatrics</h3><p>Complete child healthcare from birth to teens.</p></div>
+    <div class="service-card"><div class="service-icon">🤰</div><h3>Gynecology</h3><p>Women's health, maternity & delivery care.</p></div>
+    <div class="service-card"><div class="service-icon">🔬</div><h3>Pathology Lab</h3><p>Blood tests, urine, biopsy & all diagnostics.</p></div>
+    <div class="service-card"><div class="service-icon">🩻</div><h3>Radiology</h3><p>X-Ray, MRI, CT Scan, Ultrasound.</p></div>
+    <div class="service-card"><div class="service-icon">🚑</div><h3>Emergency</h3><p>24/7 trauma and emergency care unit.</p></div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="section-title">
+    <h2>Meet Our Doctors</h2>
+    <p>Experienced specialists committed to your wellbeing</p>
+    <div class="line"></div>
+  </div>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <div class="doctor-photo">👨‍⚕️</div>
+      <div class="doctor-info">
+        <h3>Dr. Rajesh Sharma</h3>
+        <div class="spec">Cardiologist</div>
+        <div class="exp">MBBS, MD · 18 Years Experience</div>
+        <span class="avail">Mon, Wed, Fri</span>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-photo">👩‍⚕️</div>
+      <div class="doctor-info">
+        <h3>Dr. Priya Gupta</h3>
+        <div class="spec">Gynecologist</div>
+        <div class="exp">MBBS, MS · 14 Years Experience</div>
+        <span class="avail">Tue, Thu, Sat</span>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-photo">👨‍⚕️</div>
+      <div class="doctor-info">
+        <h3>Dr. Anil Verma</h3>
+        <div class="spec">Orthopedic Surgeon</div>
+        <div class="exp">MBBS, MS · 20 Years Experience</div>
+        <span class="avail">Mon to Sat</span>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-photo">👩‍⚕️</div>
+      <div class="doctor-info">
+        <h3>Dr. Sunita Mishra</h3>
+        <div class="spec">Pediatrician</div>
+        <div class="exp">MBBS, DCH · 12 Years Experience</div>
+        <span class="avail">Daily</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background:#f8fbff;">
+  <div class="section-title">
+    <h2>Why Choose Bhaskar Hospital?</h2>
+    <p>We go beyond treatment — we care</p>
+    <div class="line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🏆</div><div><h3>15+ Years of Trust</h3><p>Serving the Bareilly community with dedication since 2009.</p></div></div>
+    <div class="why-card"><div class="why-icon">🩺</div><div><h3>Expert Specialists</h3><p>25+ highly qualified doctors across all departments.</p></div></div>
+    <div class="why-card"><div class="why-icon">⚡</div><div><h3>Advanced Equipment</h3><p>Latest diagnostic and surgical technology available.</p></div></div>
+    <div class="why-card"><div class="why-icon">💰</div><div><h3>Affordable Care</h3><p>Quality treatment at fair prices. Insurance accepted.</p></div></div>
+    <div class="why-card"><div class="why-icon">🌙</div><div><h3>24/7 Emergency</h3><p>Round the clock emergency and ICU services.</p></div></div>
+    <div class="why-card"><div class="why-icon">🤝</div><div><h3>Patient-First Approach</h3><p>Compassionate care with complete transparency.</p></div></div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-container">
+    <div class="section-title" style="color:#fff;">
+      <h2 style="color:#fff;">Book an Appointment</h2>
+      <p style="color:rgba(255,255,255,0.8);">Fill in your details and we'll confirm your slot</p>
+      <div class="line" style="background:#fff;"></div>
+    </div>
+    <div class="appt-form">
+      <input type="text" placeholder="Your Full Name">
+      <input type="tel" placeholder="Mobile Number">
+      <input type="email" placeholder="Email (optional)" class="">
+      <select>
+        <option value="">Select Department</option>
+        <option>Cardiology</option>
+        <option>Orthopedics</option>
+        <option>Neurology</option>
+        <option>Pediatrics</option>
+        <option>Gynecology</option>
+        <option>General Medicine</option>
+      </select>
+      <input type="date" class="appt-full">
+      <button class="appt-btn">📅 Book Appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>Contact Us</h2>
+    <p>We're here to help you anytime</p>
+    <div class="line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div><h4>Address</h4><p>Bhaskar Hospital, Civil Lines,<br>Bareilly, Uttar Pradesh — 243001</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div><h4>Phone</h4><p>OPD: +91-98765-43210<br>Emergency: 108</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📧</div>
+        <div><h4>Email</h4><p>info@bhaskarhospital.in<br>appointments@bhaskarhospital.in</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🕐</div>
+        <div><h4>OPD Hours</h4><p>Mon–Sat: 9:00 AM – 2:00 PM & 5:00 PM – 8:00 PM<br>Sunday: Emergency Only</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <span style="font-size:48px;">🗺️</span>
+        <strong>Bhaskar Hospital, Bareilly</strong>
+        <span style="font-size:13px; opacity:.7;">Civil Lines, Bareilly, UP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>🏥 Bhaskar Hospital</h3>
+      <p>Providing quality healthcare to the people of Bareilly and surrounding regions. Your health is our mission.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Departments</h3>
+      <ul>
+        <li>Cardiology</li>
+        <li>Orthopedics</li>
+        <li>Gynecology</li>
+        <li>Pediatrics</li>
+        <li>Neurology</li>
+        <li>Emergency</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Bhaskar Hospital, Bareilly. All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
